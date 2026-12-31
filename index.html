@@ -12,9 +12,9 @@
 // Le nom, le lien et l’image suffisent. Le genre et la description sont facultatifs.
 // Les trois premiers jeux apparaissent à la une.
 const jeux = [
-  { nom: "Lost in my carpet", lien: "lost-in-my-carpet.html", image: "lost-in-my-carpet.jpg", genre: "Action", description: "*Lost in my Carpet* est un jeu d'aventure et de survie dans lequel vous incarnez un personnage rétréci à la taille d'un insecte après une morsure d'araignée. Explorez un tapis devenu un immense territoire hostile, évitez les acariens géants, récupérez trois clés et trouvez la sortie pour retrouver votre liberté !" },
-  { nom: "Gambeta", lien: "gambeta.html", image: "gambeta.jpg", genre: "Sport", description: "GAMBETA est un jeu de football en 5 contre 5 qui vous plonge dans des matchs nocturnes disputés dans un stade animé. Créez votre propre club, choisissez vos joueurs et affrontez vos adversaires grâce à un gameplay dynamique mêlant passes, tirs, dribbles et gestes techniques. Plusieurs modes de jeu et niveaux de difficulté sont disponibles." },
-  { nom: "Civic Disorder", lien: "Civic_Disorder.html", image: "civicdisorder.jpg", genre: "Action", description: "**Civic Disorder** est un jeu d'action en monde ouvert dans lequel vous évoluez librement au sein d'une vaste ville et de ses environs. Explorez, conduisez de nombreux véhicules (voitures, motos, bateaux, avions, hélicoptères…), accomplissez des missions, gagnez de l'argent et interagissez avec le monde qui vous entoure. Vous pouvez choisir votre propre style de jeu, entre exploration, activités diverses et criminalité, tout en échappant aux forces de police." },
+  { nom: "Lost in my carpet", lien: "lost-in-my-carpet.html", image: "lost-in-my-carpet.jpg", genre: "Action", description: "**Lost in my Carpet** est un jeu d'aventure et de survie dans lequel vous incarnez un personnage rétréci à la taille d'un insecte après une morsure d'araignée. Explorez un tapis devenu un immense territoire hostile, évitez les acariens géants, récupérez trois clés et trouvez la sortie pour retrouver votre liberté !" },
+  { nom: "Gambeta", lien: "gambeta.html", image: "gambeta.jpg", genre: "Sport", description: "**GAMBETA** est un jeu de football en 5 contre 5 qui vous plonge dans des matchs nocturnes disputés dans un stade animé. Créez votre propre club, choisissez vos joueurs et affrontez vos adversaires grâce à un gameplay dynamique mêlant passes, tirs, dribbles et gestes techniques." },
+  { nom: "Civic Disorder", lien: "Civic_Disorder.html", image: "civicdisorder.jpg", genre: "Action", description: "**Civic Disorder** est un jeu d'action en monde ouvert dans lequel vous évoluez librement au sein d'une vaste ville et de ses environs. Explorez, conduisez de nombreux véhicules, accomplissez des missions, gagnez de l'argent et échappez aux forces de police." },
 ]
 </script>
 <style>
@@ -154,6 +154,7 @@ h1{word-spacing:.1em;letter-spacing:-.03em}
 .copy{overflow-wrap:anywhere}
 h1{font-size:clamp(2rem,4.5vw,4.25rem)}
 .copy p:empty{display:none}
+.copy p strong { font-weight: 900; color: #fff; }
 @media(max-width:650px){
  #intro{padding:42px 7%;margin-top:18px}
  #intro img{position:static;width:32%;transform:rotate(-12deg);margin:0 0 15px}
@@ -260,7 +261,19 @@ function show(index){
   $('#hero').style.backgroundImage='url("'+encodeURI(game.image).replaceAll('"','%22')+'")'
   $('#play').onclick=()=>remember(game)
   $('h1').textContent=game.nom
-  $('.copy p').textContent=game.description || ""
+  const description = $('.copy p')
+description.replaceChildren()
+
+const parts = (game.description || "").split(/\*\*([^*\n]+)\*\*/g)
+parts.forEach((part, i) => {
+  if (i % 2 === 0) {
+    description.append(part)
+  } else {
+    const strong = document.createElement('strong')
+    strong.textContent = part.trim()
+    description.append(strong)
+  }
+})
   $('#play').href=game.lien
   favorite($('#hero .like'),game)
   $('.dots').innerHTML=featured.map((item,i)=>`<button aria-label="${item.nom}" aria-pressed="${slide===i}"></button>`).join('')
