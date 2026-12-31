@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#070b16"/><g transform="translate(4 4) scale(1.875)"><defs><linearGradient id="lgG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ff8a"/><stop offset=".55" stop-color="#c8ff3a"/><stop offset="1" stop-color="#86bd00"/></linearGradient><radialGradient id="lgB2" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#1a2a5c"/><stop offset="1" stop-color="#070b16"/></radialGradient></defs>
+<circle cx="32" cy="32" r="30.5" fill="url(#lgB2)" stroke="#c8ff3a" stroke-width="2"/>
+<circle cx="32" cy="32" r="26.5" fill="none" stroke="#62e0ff" stroke-opacity=".35" stroke-width=".9"/>
+<path d="M41 17.6A17 17 0 1 0 49 32H33.5" fill="none" stroke="url(#lgG2)" stroke-width="9" stroke-linejoin="miter"/>
+<circle cx="46.9" cy="23.8" r="7.3" fill="#fff" stroke="#070b16" stroke-width="2"/>
+<path d="M46.9 21.1 L49.5 23.0 L48.5 26.0 L45.3 26.0 L44.3 23.0Z" fill="#070b16"/><path d="M46.9 21.1 L46.9 17.6M49.5 23.0 L52.8 21.9M48.5 26.0 L50.5 28.8M45.3 26.0 L43.3 28.8M44.3 23.0 L41.0 21.9" stroke="#070b16" stroke-width="1" stroke-linecap="round" fill="none"/></g></svg>
